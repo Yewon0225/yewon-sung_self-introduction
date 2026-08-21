@@ -17,6 +17,22 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="topbar-brand" href="/">성예원</a>
+        <nav class="topbar-auth" aria-label="회원">
+          <div class="auth-guest">
+            <a class="auth-btn auth-btn-ghost" href="/login.html">로그인</a>
+            <a class="auth-btn" href="/signup.html">회원가입</a>
+          </div>
+          <div class="auth-user" hidden>
+            <span class="auth-user-name"></span>
+            <button type="button" class="auth-btn auth-btn-ghost" id="logout-btn">로그아웃</button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
     <div class="page">
       <aside class="sidebar">
         <div class="profile">
@@ -342,10 +358,36 @@
                     <button type="button" class="detail-tab" role="tab" aria-selected="false" aria-controls="exp-wv-note" id="tab-wv-note">느낀점</button>
                   </div>
                   <div class="detail-panel is-active" role="tabpanel" id="exp-wv-work" aria-labelledby="tab-wv-work">
-                    <p>월드비전 주관 수기치인 시민의식 프로그램에 참여하여 기후위기 대응을 주제로 청소년 대상 AI 영상을 제작했습니다. 기획부터 제작, 수료까지 짧은 기간 동안 메시지 전달 방식을 직접 설계하고 결과물로 완성했습니다.</p>
+                    <ul class="detail-points">
+                      <li>
+                        <strong>기후 및 식량 위기 문제 탐구</strong>
+                        <span>기후위기와 식량위기의 상관성, 그리고 취약국가가 겪는 분배 불평등 및 분쟁 구조에 대해 심층 학습했습니다.</span>
+                      </li>
+                      <li>
+                        <strong>청소년 대상 기후위기 인식 제고 AI 영상 기획 및 제작</strong>
+                        <span>월드비전 ENOUGH 캠페인의 일환으로 무분별한 새우 양식과 맹그로브 숲 파괴 문제를 다룬 영상을 제작했습니다.</span>
+                      </li>
+                      <li>
+                        <strong>직관적인 스토리텔링 및 AI 툴 활용</strong>
+                        <span>‘영수증에 청구된 환경 비용’이라는 도입부 연출을 기획하여 무분별한 소비가 초래하는 환경 파괴를 시각화하고, 다양한 AI 도구로 완성도 높은 영상을 구현했습니다.</span>
+                      </li>
+                    </ul>
                   </div>
                   <div class="detail-panel" role="tabpanel" id="exp-wv-note" aria-labelledby="tab-wv-note" hidden>
-                    <p>기술은 도구일 뿐이고, 누구에게 어떤 메시지를 전할지가 더 중요하다는 점을 체감했습니다. 최신 AI 도구를 빠르게 익혀 공공 목적에 맞게 활용하는 경험을 쌓을 수 있었습니다.</p>
+                    <ul class="detail-points">
+                      <li>
+                        <strong>글로벌 위기의 구조적 불평등 인식</strong>
+                        <span>기후위기가 기후 대응력이 취약한 저소득 국가와 아동에게 더 큰 피해로 이어지는 역설적인 불평등 구조를 깊이 이해했습니다.</span>
+                      </li>
+                      <li>
+                        <strong>지속 가능한 소비의 가치</strong>
+                        <span>무조건적인 소비 지양보다 ‘친환경적 방식으로 생산된 것을 선택하는 지속 가능한 소비’의 중요성을 깨달았습니다.</span>
+                      </li>
+                      <li>
+                        <strong>인식 변화를 통한 일상의 실천</strong>
+                        <span>일상적인 소비 뒤에 숨겨진 환경적 비용을 인지하고, 환경을 고려하는 의식적인 소비 태도의 필요성을 체득했습니다.</span>
+                      </li>
+                    </ul>
                   </div>
                 </div>
               </li>
@@ -376,10 +418,36 @@
                     <button type="button" class="detail-tab" role="tab" aria-selected="false" aria-controls="exp-uk-note" id="tab-uk-note">느낀점</button>
                   </div>
                   <div class="detail-panel is-active" role="tabpanel" id="exp-uk-work" aria-labelledby="tab-uk-work">
-                    <p>3학년 1학기 영국 교환학생으로 파견되어 현지 대학에서 전공을 심화 이수했습니다. 수업과 일상 모두에서 다양한 배경의 학생들과 협업하며 글로벌 역량을 키웠습니다.</p>
+                    <ul class="detail-points">
+                      <li>
+                        <strong>현지 대학 공식 앰버서더 및 학생 대표 활동</strong>
+                        <span>소셜 미디어 앰버서더(Social Media Ambassador)로서 유익한 콘텐츠를 기획·게시하고, 학생-교직원 파트너십 그룹(Student-Staff Partnership Group) 학생 대표로 수강 수업에 대한 학우들의 피드백을 수렴하여 전달했습니다.</span>
+                      </li>
+                      <li>
+                        <strong>영어 역량 강화</strong>
+                        <span>아카데믹 영어 프로그램(Academic English Programme)의 영어 발표 과정을 자발적으로 수강하여 프레젠테이션 역량을 향상하고, 글로벌 역량 개발 활동을 꾸준히 이행하여 RED Award 증명서를 취득했습니다.</span>
+                      </li>
+                      <li>
+                        <strong>해외 생활 및 학업 수행</strong>
+                        <span>전공 수업(언어학 등)을 이수하고, 외국인 친구들과 교류하며 현지 도시 탐방과 자립적인 해외 생활을 완수했습니다.</span>
+                      </li>
+                    </ul>
                   </div>
                   <div class="detail-panel" role="tabpanel" id="exp-uk-note" aria-labelledby="tab-uk-note" hidden>
-                    <p>언어가 통하는 것과 맥락이 통하는 것은 다르다는 점을 배웠습니다. 차이를 전제로 경청하고 역할을 나누는 협업 방식이 팀의 성과를 만든다는 것을 확인했고, 포용적 태도와 문화적 이해도를 체득하는 계기가 되었습니다.</p>
+                    <ul class="detail-points">
+                      <li>
+                        <strong>자기 확신과 독립성 확보</strong>
+                        <span>언어, 문화, 생활 물가 등 낯선 환경 속의 어려움을 주체적으로 해결하며 자립심과 스스로에 대한 신뢰를 강화했습니다.</span>
+                      </li>
+                      <li>
+                        <strong>열린 소통과 문화적 다양성 체득</strong>
+                        <span>언어와 문화적 차이를 넘어 깊은 유대감을 형성할 수 있음을 체감하며 포용적인 글로벌 소통 태도를 확립했습니다.</span>
+                      </li>
+                      <li>
+                        <strong>자기 성찰과 새로운 학문적 시야</strong>
+                        <span>치열했던 학업 부담에서 벗어나 온전한 휴식과 재충전의 가치를 배우고, 언어학에 대한 학문적 흥미를 발견하며 진로 방향성을 깊이 탐색하는 계기가 되었습니다.</span>
+                      </li>
+                    </ul>
                   </div>
                 </div>
               </li>
@@ -411,10 +479,36 @@
                     <button type="button" class="detail-tab" role="tab" aria-selected="false" aria-controls="exp-hs-note" id="tab-hs-note">느낀점</button>
                   </div>
                   <div class="detail-panel is-active" role="tabpanel" id="exp-hs-work" aria-labelledby="tab-hs-work">
-                    <p>화성테크노폴 8기 미국탐방단으로 실리콘밸리를 연수하고, 현지에서 본 혁신 사례를 바탕으로 화성시 정책을 제안했습니다. 현장 관찰부터 정책 문서로 연결하는 전 과정에 참여했습니다.</p>
+                    <ul class="detail-points">
+                      <li>
+                        <strong>화성시 맞춤형 정책 제안 및 기획</strong>
+                        <span>미국 탐방에서 도출한 시사점을 기반으로, 기존 ‘바이오 중심·관광 부가’ 구조에서 ‘관광 중심·바이오 및 의료 연계’로 정책의 핵심 방향성을 재설정했습니다.</span>
+                      </li>
+                      <li>
+                        <strong>팀 내 갈등 중재 및 협업 주도</strong>
+                        <span>이전 서울시 정책 제안 경험을 바탕으로 팀 내 역할을 체계적으로 분배하고, 사소한 의견 대립 시 정책의 핵심 방안(2~3개)에 집중하도록 이끌어 원활한 프로젝트 진행을 도모했습니다.</span>
+                      </li>
+                      <li>
+                        <strong>유연한 발표 구성 및 최종 전달</strong>
+                        <span>팀원 간 이견이 좁혀지지 않는 상황에서 각자의 입장을 절충하여 발표 내용을 유연하게 보완하고, 높은 이해도와 안정적인 전달력을 바탕으로 성공적인 발표를 완수했습니다.</span>
+                      </li>
+                    </ul>
                   </div>
                   <div class="detail-panel" role="tabpanel" id="exp-hs-note" aria-labelledby="tab-hs-note" hidden>
-                    <p>좋은 정책은 현장의 필요를 구체적인 실행 방안으로 옮기는 일이라는 점을 배웠습니다. 아이디어를 제안에서 그치지 않고, 설득 가능한 근거로 정리하는 훈련을 할 수 있었습니다.</p>
+                    <ul class="detail-points">
+                      <li>
+                        <strong>전체적인 방향성 설정의 중요성</strong>
+                        <span>세부 항목에 매몰되기보다 프로젝트의 핵심 뼈대와 큰 흐름을 먼저 명확히 세우는 것이 갈등 해결과 완성도 제고의 핵심임을 체득했습니다.</span>
+                      </li>
+                      <li>
+                        <strong>유연한 갈등 관리와 리더십</strong>
+                        <span>팀 내 이견이 발생했을 때 일방적인 다수결 강제보다 상황을 안정시키고 팀원들의 의견을 절충·조율해 나가는 유연한 소통의 가치를 학습했습니다.</span>
+                      </li>
+                      <li>
+                        <strong>철저한 발표 준비와 전달력의 효과</strong>
+                        <span>발표자가 기획 내용을 완벽히 숙지하고 자신감 있게 전달할 때 청중에게 기획의 의도와 설득력이 극대화됨을 확인했습니다.</span>
+                      </li>
+                    </ul>
                   </div>
                 </div>
               </li>
@@ -445,10 +539,32 @@
                     <button type="button" class="detail-tab" role="tab" aria-selected="false" aria-controls="exp-seoul-note" id="tab-seoul-note">느낀점</button>
                   </div>
                   <div class="detail-panel is-active" role="tabpanel" id="exp-seoul-work" aria-labelledby="tab-seoul-work">
-                    <p>서울청년정책네트워크 정책제안단으로 시정에 참여하며 청년 관점의 정책을 설계했습니다. 의제를 발굴하고 대안을 구체화하는 과정에 함께하며 공공 문제를 문서로 정리하는 경험을 쌓았습니다.</p>
+                    <ul class="detail-points">
+                      <li>
+                        <strong>서울시 청년정책제안단 활동 참여</strong>
+                        <span>실제 시정 도입 여부를 검토받는 실무형 제안으로 정책의 필요성, 당위성, 실현 가능성, 경제성 등을 종합적으로 분석했습니다.</span>
+                      </li>
+                      <li>
+                        <strong>문제 정의 및 목표 재정립을 통한 제안 완성</strong>
+                        <span>팀 회의를 거쳐 정책 목표와 문제 범위를 정밀하게 재설정하여 ‘서울시 안심지킴이집’ 관련 정책을 최종 제안했습니다.</span>
+                      </li>
+                    </ul>
                   </div>
                   <div class="detail-panel" role="tabpanel" id="exp-seoul-note" aria-labelledby="tab-seoul-note" hidden>
-                    <p>정책은 선언보다 실행 가능성과 당사자의 삶에 미치는 영향이 중요하다는 점을 체감했습니다. 공익과 법을 함께 공부하는 이유와도 맞닿아 있는 경험이었습니다.</p>
+                    <ul class="detail-points">
+                      <li>
+                        <strong>구체적 문제 정의의 중요성</strong>
+                        <span>거시적 접근보다 구체적이고 세밀한 문제 정의가 실현 가능성을 높이는 핵심임을 확인했습니다.</span>
+                      </li>
+                      <li>
+                        <strong>현실적 대안 탐색</strong>
+                        <span>신규 정책 도입뿐만 아니라 기존 제도의 한계를 파악하고 개선하는 방향이 높은 실효성을 가질 수 있음을 학습했습니다.</span>
+                      </li>
+                      <li>
+                        <strong>다각적 관점의 필요성</strong>
+                        <span>수혜자인 시민의 관점과 행정을 집행하는 행정가(공무원)의 관점을 동시에 고려해야 설득력 있는 정책이 완성됨을 체득했습니다.</span>
+                      </li>
+                    </ul>
                   </div>
                 </div>
               </li>
@@ -479,10 +595,32 @@
                     <button type="button" class="detail-tab" role="tab" aria-selected="false" aria-controls="exp-buddy-note" id="tab-buddy-note">느낀점</button>
                   </div>
                   <div class="detail-panel is-active" role="tabpanel" id="exp-buddy-work" aria-labelledby="tab-buddy-work">
-                    <p>성균관대학교 글로벌 버디로서 교내 외국인 유학생의 학교생활 적응을 돕는 멘토링을 진행했습니다. 학사 안내부터 일상 교류까지 관계를 이어가며, 서로 다른 배경의 구성원이 함께 적응하는 과정을 곁에서 지원했습니다.</p>
+                    <ul class="detail-points">
+                      <li>
+                        <strong>외국인 유학생 정착 지원 및 멘토링</strong>
+                        <span>1학년 1, 2학기 동안 중국인 유학생을 대상으로 전통 한식 체험, 언어 및 문화 교류를 진행하며 한국 생활 적응을 지원했습니다.</span>
+                      </li>
+                      <li>
+                        <strong>적극적인 소통 및 애로사항 해결</strong>
+                        <span>유학생들이 겪는 현실적인 어려움을 경청하고 함께 해결 방안을 모색하며, 상호 배려를 바탕으로 글로벌 버디 활동을 완수했습니다.</span>
+                      </li>
+                    </ul>
                   </div>
                   <div class="detail-panel" role="tabpanel" id="exp-buddy-note" aria-labelledby="tab-buddy-note" hidden>
-                    <p>먼저 다가가 상대의 속도를 맞추는 일이 협업의 시작임을 배웠습니다. 이후 교환학생과 다문화 활동에서도 이 경험이 소통의 자산이 되었습니다.</p>
+                    <ul class="detail-points">
+                      <li>
+                        <strong>상호 배려 중심의 소통 역량</strong>
+                        <span>언어적 한계가 있더라도 서로를 배려하고 눈높이에 맞춰 대화하려는 태도가 원활한 소통의 핵심임을 체득했습니다.</span>
+                      </li>
+                      <li>
+                        <strong>편견 없는 포용적 태도 형성</strong>
+                        <span>서로 다른 국적의 친구들도 본질적으로 같은 대학생이자 공통된 관심사를 지닌 존재임을 인식하며, 열린 마음과 포용적인 시각을 확립했습니다.</span>
+                      </li>
+                      <li>
+                        <strong>글로벌 교류에 대한 지속적 동기부여</strong>
+                        <span>능동적인 문화 교류의 가치를 실감하고, 향후 다양한 다문화 교류 프로그램에 적극적으로 참여하고자 하는 계기가 되었습니다.</span>
+                      </li>
+                    </ul>
                   </div>
                 </div>
               </li>

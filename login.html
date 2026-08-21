@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>로그인 | 성예원</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="auth-page">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="topbar-brand" href="/">성예원</a>
+        <nav class="topbar-auth" aria-label="회원">
+          <div class="auth-guest">
+            <a class="auth-btn auth-btn-ghost is-current" href="/login.html">로그인</a>
+            <a class="auth-btn" href="/signup.html">회원가입</a>
+          </div>
+          <div class="auth-user" hidden>
+            <span class="auth-user-name"></span>
+            <button type="button" class="auth-btn auth-btn-ghost" id="logout-btn">로그아웃</button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="auth-shell">
+      <section class="auth-card">
+        <p class="auth-kicker">Account</p>
+        <h1>로그인</h1>
+        <p class="auth-lead">가입한 이메일과 비밀번호로 로그인해 주세요.</p>
+        <form class="auth-form" id="login-form" autocomplete="on">
+          <label>
+            이메일
+            <input type="email" name="email" required maxlength="80" />
+          </label>
+          <label>
+            비밀번호
+            <input type="password" name="password" required minlength="8" maxlength="72" />
+          </label>
+          <p class="auth-error" id="login-error" hidden></p>
+          <button type="submit" class="auth-submit">로그인</button>
+        </form>
+        <p class="auth-switch">
+          아직 계정이 없으신가요?
+          <a href="/signup.html">회원가입</a>
+        </p>
+      </section>
+    </main>
+
+    <div class="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>

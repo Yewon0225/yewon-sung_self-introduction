@@ -201,4 +201,131 @@
       observer.observe(block);
     });
   }
+
+  const loginForm = document.getElementById("login-form");
+  const signupForm = document.getElementById("signup-form");
+  const loginError = document.getElementById("login-error");
+  const signupError = document.getElementById("signup-error");
+  const guestBox = document.querySelector(".auth-guest");
+  const userBox = document.querySelector(".auth-user");
+  const userName = document.querySelector(".auth-user-name");
+  const logoutBtn = document.getElementById("logout-btn");
+  const onAuthPage = Boolean(document.querySelector(".auth-page"));
+
+  function setError(el, message) {
+    if (!el) return;
+    if (!message) {
+      el.hidden = true;
+      el.textContent = "";
+      return;
+    }
+    el.hidden = false;
+    el.textContent = message;
+  }
+
+  function renderUser(user) {
+    if (user) {
+      if (guestBox) guestBox.hidden = true;
+      if (userBox) userBox.hidden = false;
+      if (userName) userName.textContent = user.name + " 님";
+    } else {
+      if (guestBox) guestBox.hidden = false;
+      if (userBox) userBox.hidden = true;
+      if (userName) userName.textContent = "";
+    }
+  }
+
+  function api(path, options) {
+    return fetch(path, Object.assign({ credentials: "include" }, options)).then(function (response) {
+      return response.json().then(function (data) {
+        return { ok: response.ok, status: response.status, data: data };
+      });
+    });
+  }
+
+  function goHome() {
+    window.location.href = "/";
+  }
+
+  function loadSession() {
+    return api("/api/me")
+      .then(function (result) {
+        const user = result.data && result.data.user;
+        renderUser(user);
+        if (user && onAuthPage) {
+          goHome();
+        }
+      })
+      .catch(function () {
+        renderUser(null);
+      });
+  }
+
+  if (loginForm) {
+    loginForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      setError(loginError, "");
+      const formData = new FormData(loginForm);
+      api("/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: formData.get("email"),
+          password: formData.get("password"),
+        }),
+      })
+        .then(function (result) {
+          if (!result.ok) {
+            setError(loginError, result.data.error || "로그인에 실패했습니다.");
+            return;
+          }
+          goHome();
+        })
+        .catch(function () {
+          setError(loginError, "서버에 연결할 수 없습니다. npm start로 실행해 주세요.");
+        });
+    });
+  }
+
+  if (signupForm) {
+    signupForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      setError(signupError, "");
+      const formData = new FormData(signupForm);
+      api("/api/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.get("name"),
+          email: formData.get("email"),
+          password: formData.get("password"),
+        }),
+      })
+        .then(function (result) {
+          if (!result.ok) {
+            setError(signupError, result.data.error || "회원가입에 실패했습니다.");
+            return;
+          }
+          goHome();
+        })
+        .catch(function () {
+          setError(signupError, "서버에 연결할 수 없습니다. npm start로 실행해 주세요.");
+        });
+    });
+  }
+
+  if (logoutBtn) {
+    logoutBtn.addEventListener("click", function () {
+      api("/api/logout", { method: "POST" })
+        .then(function () {
+          renderUser(null);
+          showToast("로그아웃했습니다.");
+        })
+        .catch(function () {
+          showToast("로그아웃에 실패했습니다.");
+        });
+    });
+  }
+
+  loadSession();
 })();
